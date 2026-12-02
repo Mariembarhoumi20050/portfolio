@@ -51,7 +51,5 @@ Ces fichiers sont référencés par la page et restent à déposer :
 
 | Fichier | Rôle |
 |---|---|
-| `cv-mariem-barhoumi.pdf` | bouton « Télécharger mon CV » |
-| `img/profil.jpg` | photo de profil (carrée, 448 × 448 px au moins) |
 | `img/powerbi-dashboard.png` | capture du tableau de bord Power BI (1280 × 720 px) |
 | `og.png` | image d'aperçu pour les partages (1200 × 630 px) |

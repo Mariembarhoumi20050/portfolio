@@ -99,7 +99,6 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
         <a class="btn primary" href="#projets">Voir les projets
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <!-- TODO : déposer le fichier cv-mariem-barhoumi.pdf à la racine du dépôt -->
         <a class="btn" href="cv-mariem-barhoumi.pdf" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
           Télécharger mon CV</a>
@@ -112,11 +111,9 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
       </ul>
     </div>
     <div class="side">
-      <!-- TODO : enregistrer la photo de profil LinkedIn sous img/profil.jpg (carrée, 448 × 448 px au moins).
-           Tant que le fichier manque, les initiales s'affichent à la place. -->
       <div class="avatar">
         <span class="initials" aria-hidden="true">MB</span>
-        <img id="avatar-img" src="img/profil.jpg" alt="Portrait de Mariem Barhoumi" width="224" height="224" hidden>
+        <img id="avatar-img" src="img/profil.jpg" alt="Portrait de Mariem Barhoumi" width="360" height="360" hidden>
       </div>
     <dl class="facts" aria-label="En bref">
       <div><dt>Formation</dt><dd>Licence BI, 3<sup>e</sup> année</dd></div>
@@ -141,7 +138,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
       <article class="skill reveal">
         <h3>Data &amp; BI</h3>
         <p>Mon cœur de métier : modéliser un entrepôt, monter un cube, construire un tableau de bord.</p>
-        <ul class="tags"><li>SQL</li><li>SQL Server</li><li>SSAS</li><li>Schéma en étoile</li><li>Power BI</li><li>MySQL</li><li>Stata</li></ul>
+        <ul class="tags"><li>SQL</li><li>SQL Server</li><li>SSAS</li><li>Schéma en étoile</li><li>Power BI</li><li>Power Query</li><li>Excel</li><li>MySQL</li><li>PostgreSQL</li><li>Stata</li></ul>
       </article>
       <article class="skill reveal">
         <h3>Python pour la data</h3>
@@ -151,12 +148,12 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
       <article class="skill reveal">
         <h3>IA &amp; agents</h3>
         <p>Mon terrain le plus récent : faire répondre un modèle de langage sans le laisser inventer.</p>
-        <ul class="tags"><li>FastAPI</li><li>Pydantic</li><li>Ollama</li><li>bge-m3</li><li>Recherche hybride</li><li>Garde-fous</li><li>pytest</li></ul>
+        <ul class="tags"><li>FastAPI</li><li>Pydantic</li><li>Ollama</li><li>bge-m3</li><li>RAG</li><li>pgvector</li><li>Recherche hybride</li><li>Garde-fous</li><li>pytest</li></ul>
       </article>
       <article class="skill reveal">
         <h3>Développement</h3>
         <p>Du back-end au mobile, presque toujours en équipe et avec Git.</p>
-        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>JPA / Hibernate</li><li>Flutter / Dart</li><li>Angular</li><li>TypeScript</li><li>PHP</li><li>HTML · CSS · JS</li><li>C</li><li>Git</li></ul>
+        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>JPA / Hibernate</li><li>Flutter / Dart</li><li>Angular</li><li>TypeScript</li><li>PHP</li><li>HTML · CSS · JS</li><li>C</li><li>Git</li><li>Docker</li></ul>
       </article>
     </div>
 
@@ -277,20 +274,16 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
       <!-- Projet phare 2 : Power BI -->
       <article class="project reveal" id="p-powerbi" data-cat="data">
         <div class="p-body">
-          <!-- TODO : ajouter l'année du projet dans cette ligne -->
-          <div class="p-meta"><span class="num" aria-hidden="true"></span><span class="pill star">Projet phare</span><span class="pill">Data &amp; BI</span></div>
-          <h3>Tableau de bord Power BI</h3>
-          <!-- TODO : remplacer ce paragraphe par la question métier et ce que le tableau de bord permet de décider -->
-          <p class="sum">Présentation en cours de rédaction : la question métier, les données utilisées et ce que le tableau de bord permet de décider.</p>
+          <div class="p-meta"><span class="num" aria-hidden="true"></span><span class="pill star">Projet phare</span><span class="pill">BI · Data visualisation</span><span>2026</span></div>
+          <h3>Tableau de bord des ventes — Power BI</h3>
+          <p class="sum">Plusieurs boutiques, un fichier de ventes par boutique, et une seule question : où en sont les ventes ? J'ai rassemblé ces fichiers dans Power BI pour en faire un tableau de bord de suivi.</p>
           <details class="more"><summary>Comment je m'y suis prise</summary>
           <ul class="points">
-            <!-- TODO : remplacer chaque ligne par le vrai contenu, sans chiffre inventé -->
-            <li>À compléter : la source et la préparation des données.</li>
-            <li>À compléter : le modèle de données et les mesures.</li>
-            <li>À compléter : les pages du rapport et les indicateurs suivis.</li>
+            <li>J'importe les fichiers de ventes de chaque boutique et je les fusionne avec Power Query.</li>
+            <li>Je construis ensuite le tableau de bord de suivi des ventes dans Power BI.</li>
+            <!-- TODO : ajouter si possible les indicateurs suivis et ce que le tableau de bord a permis de voir -->
           </ul></details>
-          <!-- TODO : compléter les outils (par exemple les fonctions utilisées) et ajouter un lien si le rapport est publié -->
-          <div class="p-foot"><ul class="tags"><li>Power BI</li></ul></div>
+          <div class="p-foot"><ul class="tags"><li>Power BI</li><li>Power Query</li></ul></div>
         </div>
         <div class="p-visual">
           <div class="v-cap">Aperçu du tableau de bord</div>
@@ -304,7 +297,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
         <div class="p-body">
           <div class="p-meta"><span class="num" aria-hidden="true"></span><span class="pill star">Projet phare</span><span class="pill">IA · Agents</span><span>Nov. 2026</span><span>Hackathon, en équipe</span></div>
           <h3>Hackathon Agentic de l'AFI — Dalila et Rafik, deux agents qui n'inventent rien</h3>
-          <p class="sum">Un hackathon, quelques jours, une équipe : nous avons livré deux agents IA pour l'AFI. Dalila guide les investisseurs vers les zones, les lots et les services, en huit langues. Rafik accompagne, en interne, le suivi des marchés publics. Leur point commun, et ce dont je suis la plus fière : aucun chiffre, aucun article de loi ne sort s'il ne vient pas d'une source vérifiée.</p>
+          <p class="sum">Un hackathon organisé avec l'AFI, l'IHEC et ESPRIT, quelques jours, une équipe de cinq : nous avons livré deux agents IA pour l'AFI. Dalila guide les investisseurs vers les zones, les lots et les services, en huit langues. Rafik accompagne, en interne, le suivi des marchés publics. Leur point commun, et ce dont je suis la plus fière : aucun chiffre, aucun article de loi ne sort s'il ne vient pas d'une source vérifiée.</p>
           <details class="more"><summary>Dalila : comment je m'y suis prise</summary>
           <ul class="points">
             <li>J'ai pris en charge l'agent lui-même : une API FastAPI et des outils qui interrogent la base, pour chercher des zones, lister des lots, détailler une zone, décrire un service ou donner le contact.</li>

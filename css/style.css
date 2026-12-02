@@ -495,7 +495,8 @@ main:focus { outline: none; }
   border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line), var(--shadow);
   font-family: var(--serif); font-size: 40px; font-style: italic;
 }
-.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar { background: #fff; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.75); transform-origin: 52% 30%; }
 .avatar img[hidden], .avatar .initials[hidden] { display: none; }
 @media (max-width: 860px) { .avatar { justify-self: start; } }
 
