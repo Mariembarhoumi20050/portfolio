@@ -19,7 +19,6 @@
 <meta property="og:title" content="Mariem Barhoumi — Business Intelligence &amp; Data">
 <meta property="og:description" content="Étudiante en 3e année de Business Intelligence à l'IHEC Carthage, à la recherche d'un stage de PFE en Data / BI.">
 <meta property="og:url" content="https://mariembarhoumi20050.github.io/portfolio/">
-<!-- TODO : créer l'image og.png (1200 × 630 px) à la racine du dépôt -->
 <meta property="og:image" content="https://mariembarhoumi20050.github.io/portfolio/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -138,7 +137,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
       <article class="skill reveal">
         <h3>Data &amp; BI</h3>
         <p>Là où je me sens chez moi : modéliser un entrepôt, monter un cube, donner vie à un tableau de bord.</p>
-        <ul class="tags"><li>SQL</li><li>SQL Server</li><li>SSAS</li><li>Schéma en étoile</li><li>Power BI</li><li>Power Query</li><li>Excel</li><li>MySQL</li><li>PostgreSQL</li><li>Stata</li></ul>
+        <ul class="tags"><li>SQL</li><li>SQL Server</li><li>SSAS</li><li>Schéma en étoile</li><li>Power BI</li><li>Power Query</li><li>DAX</li><li>Excel</li><li>MySQL</li><li>PostgreSQL</li><li>Stata</li></ul>
       </article>
       <article class="skill reveal">
         <h3>Python pour la data</h3>
@@ -281,14 +280,16 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
           <ul class="points">
             <li>J'importe les fichiers de ventes de chaque boutique et je les fusionne avec Power Query.</li>
             <li>Je construis ensuite le tableau de bord de suivi des ventes dans Power BI.</li>
-            <!-- TODO : ajouter si possible les indicateurs suivis et ce que le tableau de bord a permis de voir -->
+            <li>Quatre indicateurs en tête de page : chiffre d'affaires total, nombre de ventes, montant moyen d'une vente et nombre de produits vendus.</li>
+            <li>En dessous, le chiffre d'affaires par produit, par pays, puis croisé par pays et par catégorie dans une matrice.</li>
+            <li>Les mesures sont écrites en DAX (DIVIDE, CALCULATE), et deux filtres, la date et le pays, pilotent toute la page.</li>
           </ul></details>
-          <div class="p-foot"><ul class="tags"><li>Power BI</li><li>Power Query</li></ul></div>
+          <div class="p-foot"><ul class="tags"><li>Power BI</li><li>Power Query</li><li>DAX</li></ul></div>
+          <p class="note">Un travail réalisé en cours, sur le jeu de données d'exemple Contoso.</p>
         </div>
         <div class="p-visual">
           <div class="v-cap">Aperçu du tableau de bord</div>
-          <!-- TODO : remplacer img/powerbi-dashboard.svg par une vraie capture (img/powerbi-dashboard.png, 1280 × 720 px) et décrire la capture dans alt -->
-          <img class="shot" src="img/powerbi-dashboard.svg" width="1280" height="720" loading="lazy" alt="Emplacement de la capture du tableau de bord Power BI, à venir">
+          <a class="shot-link" href="img/powerbi-dashboard.jpg" target="_blank" rel="noopener"><img class="shot" src="img/powerbi-dashboard.jpg" width="1160" height="688" loading="lazy" alt="Page du rapport Power BI : quatre indicateurs en haut (chiffre d'affaires total, nombre de ventes, montant moyen d'une vente, produits vendus), un tableau des produits, un graphique du chiffre d'affaires par pays et une matrice pays par catégorie"></a>
         </div>
       </article>
 
@@ -501,14 +502,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
           <p class="note">C'est un travail de conception : cahier des charges, diagrammes et planification. L'application elle-même n'est pas développée.</p>
         </div>
         <div class="p-visual">
-          <div class="v-cap">Le parcours d'une place</div>
-          <div class="pipe">
-            <div><b>01</b>Le capteur détecte<span>IoT · MQTT</span></div>
-            <div><b>02</b>La carte se met à jour<span>libre, occupé, réservé</span></div>
-            <div><b>03</b>Le conducteur réserve<span>créneau bloqué</span></div>
-            <div><b>04</b>Il paie en ligne<span>Stripe</span></div>
-            <div><b>05</b>Le gestionnaire suit<span>statistiques, export</span></div>
-          </div>
+          <div class="v-cap">Diagramme de cas d'utilisation</div>
+          <a class="shot-link tall" href="img/smartpark-cas-utilisation.png" target="_blank" rel="noopener"><img class="shot" src="img/smartpark-cas-utilisation.png" width="1360" height="1640" loading="lazy" alt="Diagramme de cas d'utilisation de SmartPark : le conducteur, l'opérateur, l'administrateur et le système de capteurs, reliés à quatre groupes de fonctions (détection, réservations, paiement, administration)"></a>
           <div class="roles"><span>Conducteur</span><span>Opérateur</span><span>Administrateur</span></div>
         </div>
       </article>
@@ -583,13 +578,9 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
           <div class="p-foot"><ul class="tags"><li>Stata</li><li>Statistiques descriptives</li><li>Régression</li><li>Économétrie</li></ul></div>
         </div>
         <div class="p-visual">
-          <div class="v-cap">Le jeu de données</div>
-          <div class="pipe">
-            <div><b>N</b>Observations<span>500</span></div>
-            <div><b>V</b>Variables<span>7</span></div>
-            <div><b>?</b>Valeurs manquantes<span>3</span></div>
-            <div><b>R</b>Régression<span>497 observations</span></div>
-          </div>
+          <div class="v-cap">Salaire et années d'études</div>
+          <a class="shot-link" href="img/stata-salaire-education.png" target="_blank" rel="noopener"><img class="shot" src="img/stata-salaire-education.png" width="1600" height="960" loading="lazy" alt="Nuage de points produit sous Stata : le salaire en fonction des années d'études, avec une droite ajustée légèrement croissante"></a>
+          <div class="roles"><span>500 observations</span><span>7 variables</span><span>3 valeurs manquantes</span></div>
         </div>
       </article>
 

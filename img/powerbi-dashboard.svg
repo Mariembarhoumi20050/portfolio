@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Emplacement de la capture du tableau de bord">
-  <rect x="8" y="8" width="1264" height="704" rx="24" fill="none" stroke="#9c9095" stroke-width="4" stroke-dasharray="18 14"/>
-  <g fill="none" stroke="#9c9095" stroke-width="10" stroke-linecap="round">
-    <path d="M520 400v-60M600 400v-130M680 400v-90M760 400v-170"/>
-    <path d="M480 430h320"/>
-  </g>
-  <text x="640" y="520" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#9c9095">Capture du tableau de bord à venir</text>
-</svg>

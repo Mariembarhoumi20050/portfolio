@@ -22,6 +22,8 @@ index.html        la page
 css/style.css     les styles, thèmes clair et sombre
 js/main.js        les interactions
 img/              photo de profil et captures d'écran
+og.png            image d'aperçu pour les partages
+cv-mariem-barhoumi.pdf
 ```
 
 ## Lancer en local
@@ -44,12 +46,3 @@ Le site est servi par GitHub Pages depuis la branche `gh-pages`, tenue identique
 git push origin main
 git push origin main:gh-pages
 ```
-
-## Fichiers à fournir
-
-Ces fichiers sont référencés par la page et restent à déposer :
-
-| Fichier | Rôle |
-|---|---|
-| `img/powerbi-dashboard.png` | capture du tableau de bord Power BI (1280 × 720 px) |
-| `og.png` | image d'aperçu pour les partages (1200 × 630 px) |
