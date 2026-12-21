@@ -2,48 +2,50 @@
 
 Portfolio d'une étudiante en 3e année de Business Intelligence à l'IHEC Carthage, à la recherche d'un stage de PFE en Data / BI.
 
-**Site en ligne :** <https://mariembarhoumi20050.github.io/portfolio/>
+**Site en ligne :** https://mariembarhoumi20050.github.io/portfolio/
 
-## Aperçu
+## Afficher ou masquer un projet
 
-Une seule page, en français : à propos, compétences, projets, parcours et contact.
+Tout se règle dans un seul fichier : `js/projets.config.js`.
 
-- Projets phares présentés en études de cas (problème, approche, résultat) : l'entrepôt de données Distribexa, un tableau de bord Power BI et le hackathon IA de l'AFI (agents Dalila et Rafik).
-- Recherche et filtres dans les projets, détail de chaque projet repliable.
-- Simulation interactive des deux agents du hackathon.
-- Thème clair ou sombre, menu mobile, navigation complète au clavier.
+```js
+distribexa: { category: "featured", visible: true },
+```
 
-## Stack
+- `category` : `"featured"` (page d'accueil), `"secondary"` (autres travaux) ou `"hidden"` (masqué).
+- `visible: false` masque le projet dans tous les cas.
+- L'ordre des lignes est l'ordre d'affichage.
 
-HTML, CSS et JavaScript, sans framework ni dépendance. Les polices (Cormorant Garamond et Manrope, licence OFL) sont hébergées dans `fonts/`.
+Les textes des projets sont dans `js/projets.js`.
+
+## Fichiers
 
 ```
-index.html        la page
-css/style.css     les styles, thèmes clair et sombre
-js/main.js        les interactions
-fonts/            les polices et leurs licences
-img/              photo de profil et captures d'écran
-og.png            image d'aperçu pour les partages
-cv-mariem-barhoumi.pdf
+index.html               l'accueil
+projet.html              le modèle d'étude de cas (projet.html?id=distribexa)
+css/style.css            le système de design, clair et sombre
+js/projets.config.js     la visibilité des projets
+js/projets.js            le contenu des projets
+js/accueil.js            les cartes et la liste
+js/projet.js             la page d'un projet
+js/simulation.js         la simulation de Dalila et Rafik
+js/main.js               menu, thème, copie de l'e-mail, progression
+fonts/                   Familjen Grotesk et DM Sans, licence OFL
 ```
+
+HTML, CSS et JavaScript, sans framework ni dépendance.
 
 ## Lancer en local
 
-Le site est statique : il suffit d'un petit serveur de fichiers.
-
-```bash
-git clone https://github.com/Mariembarhoumi20050/portfolio.git
-cd portfolio
+```
 python -m http.server 8000
 ```
 
-Puis ouvrir <http://localhost:8000>.
-
 ## Publication
 
-Le site est servi par GitHub Pages depuis la branche `gh-pages`, tenue identique à `main`.
+GitHub Pages sert la branche `gh-pages`, tenue identique à `main`.
 
-```bash
+```
 git push origin main
 git push origin main:gh-pages
 ```
