@@ -2,7 +2,7 @@
    Portfolio de Mariem Barhoumi
    Direction : pétrole, ivoire et sable ; le grenade ne sert que de signal.
    Titres : Familjen Grotesk (caractère, dessin net). Textes : DM Sans (lisibilité).
-   1 Jetons  2 Base  3 Composants  4 Navigation  5 Accueil  6 Profil  7 Projets
+   1 Jetons  2 Base  3 Composants  4 Navigation  5 Accueil  7 Projets
    8 Compétences  9 Parcours  10 Contact  11 Étude de cas  12 Simulation
    13 Écrans  14 Mouvement, impression      Ruptures : 960px et 600px
    ========================================================================== */
@@ -102,51 +102,33 @@ a.skip:focus { top: 12px; }
 .flag { padding: 5px 12px; background: var(--grenade); color: #fff; font-weight: 600; font-size: 1rem; }
 .hero h1 { color: var(--ivoire); font-size: var(--t-h1); line-height: .88; letter-spacing: -.055em; margin: var(--e3) 0 var(--e4) -.05em; }
 .hero h1 span { display: block; }
-.accroche { font: 600 clamp(1.5rem, 2.5vw, 2.375rem)/1.15 var(--display); letter-spacing: -.025em; max-width: 18em; margin-bottom: var(--e2); text-wrap: balance; }
-.hero .lead { max-width: 33em; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); color: var(--sur-bloc-2); }
+.hero .lead { max-width: 30em; }
 .hero .cta { margin-top: var(--e4); }
 .hero-img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 20%; }
 .axes { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: var(--e5); font-weight: 500; color: var(--sur-bloc-2); }
 
-/* ---------- 6. Profil ---------- */
-.profil { display: grid; grid-template-columns: 7fr 5fr; gap: var(--e4) var(--e5); }
-.prose { display: grid; gap: var(--e2); font-size: 1.125rem; }
-.demarche { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: var(--e4); counter-reset: d; }
-.demarche li { position: relative; padding: var(--e4) var(--e3) 0 0; border-top: 2px solid var(--titre); }
-/* Le parcours d'une donnée : un point par étape sur une même ligne */
-.demarche li::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; background: var(--titre); border-radius: 50%; }
-.demarche li:last-child::before { background: var(--signal); }
-.demarche h3 { font-size: var(--t-h3); margin-bottom: var(--e1); }
-.demarche p { max-width: 30ch; }
-
 /* ---------- 7. Projets ---------- */
 .projets { background: var(--fond-2); }
-.cartes { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--e6) var(--e4); }
-.carte { grid-column: 1 / -1; min-width: 0; }
-.carte > a { display: grid; gap: var(--e3); text-decoration: none; }
-.carte-img { overflow: hidden; border-radius: var(--rayon); background: var(--carte); }
-.carte-img img { width: 100%; transition: transform .8s var(--doux); }
+.cartes { display: grid; gap: var(--e6); }
+.groupe > h3 { font-size: var(--t-carte); font-weight: 700; letter-spacing: -.035em; padding-top: var(--e3); border-top: 2px solid var(--titre); margin-bottom: var(--e4); }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e5) var(--e4); }
+.carte { min-width: 0; }
+.carte > a { display: flex; flex-direction: column; align-items: flex-start; height: 100%; text-decoration: none; }
+/* Même cadre pour toutes les images : les titres s'alignent d'une carte à l'autre */
+.carte-img { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--rayon); background: var(--carte); margin-bottom: var(--e3); }
+.carte-img img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform .8s var(--doux); }
 .carte > a:hover img { transform: scale(1.025); }
-.carte h3 { font-size: var(--t-carte); font-weight: 700; letter-spacing: -.035em; }
-.carte h3 span { display: block; margin-top: 8px; font-size: .56em; font-weight: 500; letter-spacing: -.015em; line-height: 1.2; }
-.carte-txt { display: grid; gap: var(--e2); align-content: start; }
-.carte-txt > p:not(.meta) { max-width: 46ch; }
-.lire { justify-self: start; margin-top: 4px; font-weight: 600; color: var(--titre); padding-bottom: 4px; background: linear-gradient(var(--signal), var(--signal)) 0 100% / 36px 2px no-repeat; transition: background-size .35s var(--doux); }
+.carte h4 { font-size: var(--t-carte); font-weight: 700; letter-spacing: -.035em; margin-top: 4px; }
+.carte h4 span { display: block; margin-top: 6px; font-size: .56em; font-weight: 500; letter-spacing: -.015em; line-height: 1.25; }
+.carte .resume { margin: var(--e2) 0; max-width: 50ch; }
+.lire { margin-top: auto; padding-top: var(--e3); font-weight: 600; color: var(--titre); padding-bottom: 4px; background: linear-gradient(var(--signal), var(--signal)) 0 100% / 36px 2px no-repeat; transition: background-size .35s var(--doux); }
 .carte > a:hover .lire { background-size: 100% 2px; }
-/* Rythme : large, puis deux colonnes décalées, puis large inversé */
-.carte:nth-child(4n+1) > a { grid-template-columns: 8fr 4fr; gap: var(--e4); align-items: end; }
-.carte:nth-child(4n+2) { grid-column: 1 / 8; }
-.carte:nth-child(4n+3) { grid-column: 8 / -1; margin-top: var(--e6); }
-.carte:nth-child(4n+4) > a { grid-template-columns: 4fr 8fr; gap: var(--e4); align-items: end; }
-.carte:nth-child(4n+4) .carte-img { order: 2; }
-.carte:nth-child(4n+2):last-child { grid-column: 1 / -1; }
-.carte:nth-child(4n+2) .carte-img, .carte:nth-child(4n+3) .carte-img { padding: var(--e4) var(--e4) 0; }
-.carte:nth-child(4n+2) .carte-img img, .carte:nth-child(4n+3) .carte-img img { height: clamp(260px, 29vw, 440px); object-fit: cover; object-position: 0 0; }
-
-/* Écrans de téléphone : l'image garde ses marges */
-.cartes .carte-mcshop .carte-img { padding: clamp(20px, 4vw, 60px); }
+.carte .est-logo { background: #fff; }
+.carte-mcshop .carte-img, .est-logo { padding: clamp(16px, 2.4vw, 36px); }
+.carte-mcshop .carte-img img, .est-logo img { object-fit: contain; object-position: 50% 50%; }
 
 .est-schema { background: var(--petrole); padding: clamp(20px, 5vw, 76px); }
+.carte .est-schema { display: grid; place-items: center; padding: clamp(16px, 2.6vw, 40px); background: var(--petrole); }
 .etoile { width: 100%; }
 .etoile .lien path { stroke: #7FA3A6; stroke-width: 2; fill: none; }
 .etoile .dim rect { fill: var(--petrole); stroke: var(--ivoire); stroke-width: 1.5; }
@@ -167,13 +149,18 @@ a.skip:focus { top: 12px; }
 .autres h4 span { display: block; margin-top: 4px; font: 400 1rem/1.4 var(--corps); letter-spacing: 0; color: var(--texte); }
 .projets .meta { color: var(--texte); }
 
+/* Le prix de Serviny ressort */
+.projets .carte-serviny .meta { color: var(--signal); font-weight: 600; }
+
 /* ---------- 8. Compétences ---------- */
-.m-tete, .m-ligne { display: grid; grid-template-columns: 3fr 3fr 4fr 3fr; gap: var(--e3) var(--e4); }
-.m-tete { padding-bottom: 12px; font-size: var(--t-label); font-weight: 600; color: var(--discret); }
-.m-ligne { padding: var(--e3) 0; border-top: 1px solid var(--trait-fort); align-items: baseline; }
-.m-ligne h3 { font-size: var(--t-h3); }
-.m-ligne .fort { font-weight: 700; color: var(--titre); }
-.m-ligne .vide, .m-ligne p:last-child { color: var(--discret); }
+.domaines { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e5) var(--e4); margin-top: var(--e5); }
+.domaine { border-top: 2px solid var(--titre); padding-top: var(--e3); }
+.domaine h3 { font-size: var(--t-h3); margin-bottom: var(--e2); }
+.domaine dl div { display: grid; grid-template-columns: 11em 1fr; gap: 2px var(--e2); padding: 10px 0; border-bottom: 1px solid var(--trait); }
+.domaine dt, .langues dt { color: var(--discret); } .domaine dd { font-weight: 600; }
+.domaine > p { margin-top: var(--e2); font-size: 1rem; } .domaine a { text-underline-offset: 4px; text-decoration-color: var(--trait-fort); } .domaine a:hover { text-decoration-color: var(--signal); }
+.langues { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e5); margin-top: var(--e5); padding-top: var(--e3); border-top: 1px solid var(--trait-fort); }
+.langues dd { font-weight: 600; }
 
 /* ---------- 9. Parcours ---------- */
 .parcours { border-top: 1px solid var(--trait); }
@@ -268,28 +255,17 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: va
   .hero-text { padding: 0 var(--marge) var(--e5); }
   .flag { transform: translateY(-50%); }
   .hero h1 { font-size: clamp(3.5rem, 16.5vw, 8rem); margin-top: 12px; }
-  .tete, .profil, .p-grid, .contact-grid, .sim-grid { grid-template-columns: minmax(0, 1fr); }
-  .demarche { grid-template-columns: 1fr 1fr; gap: var(--e4) 0; }
-  .cartes { gap: var(--e5) var(--e3); }
-  .carte:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
-  .carte:nth-child(n) > a { grid-template-columns: minmax(0, 1fr); gap: var(--e3); }
-  .carte:nth-child(n) .carte-img { order: 0; }
+  .tete, .grille, .domaines, .p-grid, .contact-grid, .sim-grid { grid-template-columns: minmax(0, 1fr); }
   .autres a { grid-template-columns: minmax(0, 1fr); }
-  .m-tete { display: none; }
-  .m-ligne { grid-template-columns: 1fr 1fr; } .m-ligne h3 { grid-column: 1 / -1; }
-  .m-ligne p::before { content: attr(data-l); display: block; font-size: var(--t-label); font-weight: 400; color: var(--discret); }
   .bloc { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
+  .domaine dl div { grid-template-columns: minmax(0, 1fr); }
+  .planche > a, .planche .est-schema { margin-inline: calc(-1 * var(--marge)); border-radius: 0; }
   :root { --e5: 48px; --e6: 72px; --e4: 32px; }
   body { font-size: 1rem; }
   .cta .btn { flex: 1 1 100%; justify-content: center; }
   .axes { display: grid; }
-  .demarche, .m-ligne { grid-template-columns: minmax(0, 1fr); }
-  .demarche { gap: 0; } .demarche li { border-top: 0; border-left: 2px solid var(--titre); padding: 0 0 var(--e4) var(--e3); margin-left: 6px; }
-  .demarche li::before { top: 4px; left: -8px; } .demarche li:last-child { padding-bottom: 0; }
-  .carte-img, .planche > a, .planche .est-schema { margin-inline: calc(-1 * var(--marge)); border-radius: 0; }
-  .carte:nth-child(4n+2) .carte-img, .carte:nth-child(4n+3) .carte-img { padding: var(--marge) 0 0 var(--marge); }
   .etoile text { font-size: 19.5px; } .etoile .tf { font-size: 30px; }
   .tl li { grid-template-columns: minmax(0, 1fr); }
   .c-links b { font-size: .9375rem; } .copy { min-width: 74px; }

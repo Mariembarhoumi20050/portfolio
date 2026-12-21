@@ -53,12 +53,12 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
 </script>
 <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
-<script src="js/projets.config.js?v=4" defer></script>
-<script src="js/projets.js?v=4" defer></script>
-<script src="js/accueil.js?v=4" defer></script>
-<script src="js/main.js?v=4" defer></script>
+<script src="js/projets.config.js?v=5" defer></script>
+<script src="js/projets.js?v=5" defer></script>
+<script src="js/accueil.js?v=5" defer></script>
+<script src="js/main.js?v=5" defer></script>
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -69,7 +69,6 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
     <a class="brand" href="#top">Mariem Barhoumi</a>
     <div class="nav-right">
       <nav class="nav-links" id="menu" aria-label="Navigation principale">
-        <a href="#profil">Profil</a>
         <a href="#projets">Projets</a>
         <a href="#competences">Compétences</a>
         <a href="#parcours">Parcours</a>
@@ -88,8 +87,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
   <div class="hero-text">
     <p class="flag">Stage de PFE, trois mois</p>
     <h1>Mariem <span>Barhoumi</span></h1>
-    <p class="accroche">Avant de faire un graphique, je demande à quoi il va servir.</p>
-    <p class="lead">Je suis en 3<sup>e</sup> année de Business Intelligence à l'IHEC Carthage. Je pars du besoin, je remets les données en ordre, puis je construis l'analyse ou l'outil qui y répond. Et quand un chiffre n'a pas de source, je ne le donne pas.</p>
+    <p class="lead">Étudiante en 3<sup>e</sup> année de Business Intelligence à l'IHEC Carthage. Je pars du besoin métier, je structure les données, puis je construis l'analyse ou l'outil qui y répond.</p>
     <div class="cta">
       <a class="btn btn-light" href="#projets">Voir mes projets</a>
       <a class="btn btn-line" href="cv-mariem-barhoumi.pdf" download>Télécharger mon CV</a>
@@ -102,33 +100,16 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
   <img class="hero-img" src="img/profil.webp" width="900" height="1200" fetchpriority="high" alt="Portrait de Mariem Barhoumi, souriante, en veste noire">
 </div>
 
-<!-- ================= PROFIL ================= -->
-<section id="profil" aria-labelledby="t-profil">
-  <div class="wrap profil">
-    <h2 id="t-profil">Comprendre avant de construire</h2>
-    <div class="prose">
-      <p>Après un bac sciences expérimentales, j'ai rejoint l'IHEC Carthage en 2024 pour une licence en Business Intelligence. Je reste d'abord du côté de la donnée. Mais on analyse mieux ce qu'on sait construire : c'est pour ça que je code aussi.</p>
-      <p>Mes intérêts vont de la modélisation d'un entrepôt de données aux agents IA fiables. Je parle arabe, français et anglais, et je travaille volontiers en équipe.</p>
-    </div>
-    <ol class="demarche" aria-label="Ma manière de travailler">
-      <li><h3>Comprendre</h3><p>La question d'abord, l'outil ensuite. Quel produit, sur quel site, pour quel client, à quelle période&nbsp;?</p></li>
-      <li><h3>Nettoyer</h3><p>Avant le moindre calcul, je regarde ce qui manque et ce qui cloche.</p></li>
-      <li><h3>Modéliser</h3><p>Schéma en étoile, cube ou arbre de décision : je choisis un modèle que je sais expliquer.</p></li>
-      <li><h3>Restituer</h3><p>Le résultat doit arriver jusqu'à quelqu'un. Et quand je ne sais pas, je le dis.</p></li>
-    </ol>
-  </div>
-</section>
-
 <!-- ================= PROJETS (contenu : js/projets.js, visibilité : js/projets.config.js) ================= -->
 <section id="projets" class="projets" aria-labelledby="t-projets">
   <div class="wrap">
     <div class="tete">
-      <h2 id="t-projets">Projets choisis</h2>
-      <p>Des projets académiques et des hackathons, menés seule ou en équipe. Chaque étude de cas précise ma part du travail et ses limites.</p>
+      <h2 id="t-projets">Projets</h2>
+      <p>Projets académiques, hackathons et applications. Chaque fiche présente le problème, la démarche et ma contribution.</p>
     </div>
     <div class="cartes" id="cartes"></div>
     <div id="bloc-autres" hidden>
-      <div class="autres-tete"><h3>Autres travaux</h3><div class="filtres" id="filtres" role="group" aria-label="Filtrer par domaine" hidden></div></div>
+      <div class="autres-tete"><h3>Autres projets</h3><div class="filtres" id="filtres" role="group" aria-label="Filtrer par domaine" hidden></div></div>
       <ul class="autres" id="autres"></ul>
     </div>
     <noscript><p>Les projets s'affichent avec JavaScript. Vous pouvez aussi les voir sur <a href="https://github.com/Mariembarhoumi20050">GitHub</a> ou dans <a href="cv-mariem-barhoumi.pdf">mon CV</a>.</p></noscript>
@@ -138,37 +119,22 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
 <!-- ================= COMPÉTENCES ================= -->
 <section id="competences" aria-labelledby="t-competences">
   <div class="wrap">
-    <div class="tete">
-      <h2 id="t-competences">Compétences</h2>
-      <p>Je distingue ce que je maîtrise le mieux, ce que j'ai utilisé dans un projet et ce que j'apprends encore.</p>
+    <h2 id="t-competences">Compétences</h2>
+    <div class="domaines">
+      <div class="domaine"><h3>Business Intelligence</h3>
+        <dl><div><dt>Modélisation</dt><dd>Schéma en étoile, SSAS (cube OLAP)</dd></div><div><dt>Restitution</dt><dd>Power BI, DAX, Excel</dd></div></dl>
+        <p>Projets : <a href="projet.html?id=distribexa">Distribexa</a>, <a href="projet.html?id=powerbi">Tableau de bord des ventes</a></p></div>
+      <div class="domaine"><h3>Data Analytics</h3>
+        <dl><div><dt>Langages</dt><dd>SQL, Python, Stata</dd></div><div><dt>Analyse</dt><dd>Pandas, NumPy, scikit-learn, Matplotlib</dd></div></dl>
+        <p>Projet : <a href="projet.html?id=cardiaque">Prédiction du risque cardiaque</a></p></div>
+      <div class="domaine"><h3>Data Engineering</h3>
+        <dl><div><dt>Bases de données</dt><dd>SQL Server, PostgreSQL, MySQL</dd></div><div><dt>Préparation et outils</dt><dd>Power Query, pgvector, Docker, Git</dd></div></dl>
+        <p>Projets : <a href="projet.html?id=distribexa">Distribexa</a>, <a href="projet.html?id=hackathon">Dalila et Rafik</a></p></div>
+      <div class="domaine"><h3>IA et développement</h3>
+        <dl><div><dt>IA</dt><dd>RAG, Ollama, FastAPI, Pydantic</dd></div><div><dt>Applications</dt><dd>Flutter, React, Spring Boot</dd></div></dl>
+        <p>Projets : <a href="projet.html?id=hackathon">Dalila et Rafik</a>, <a href="projet.html?id=serviny">Serviny</a>, <a href="projet.html?id=incluvia">Incluvia</a></p></div>
     </div>
-    <div class="matrice" role="table" aria-label="Compétences par domaine et par niveau">
-      <div class="m-tete" role="row"><span role="columnheader">Domaine</span><span role="columnheader">Mes points forts</span><span role="columnheader">Utilisé en projet</span><span role="columnheader">En apprentissage</span></div>
-      <div class="m-ligne" role="row">
-        <h3 role="rowheader">Business Intelligence</h3>
-        <p role="cell" data-l="Mes points forts" class="fort">SQL, modélisation en étoile</p>
-        <p role="cell" data-l="Utilisé en projet">Power BI, DAX, SSAS (cube OLAP), Excel</p>
-        <p role="cell" data-l="En apprentissage">Mesures DAX avancées</p>
-      </div>
-      <div class="m-ligne" role="row">
-        <h3 role="rowheader">Data Analytics</h3>
-        <p role="cell" data-l="Mes points forts" class="fort">Requêtes SQL d'analyse</p>
-        <p role="cell" data-l="Utilisé en projet">Pandas, scikit-learn, Matplotlib, Plotly, Streamlit, Stata</p>
-        <p role="cell" data-l="En apprentissage">Techniques de prévision, Seaborn</p>
-      </div>
-      <div class="m-ligne" role="row">
-        <h3 role="rowheader">Data Engineering</h3>
-        <p role="cell" data-l="Mes points forts" class="fort">Bases de données relationnelles</p>
-        <p role="cell" data-l="Utilisé en projet">SQL Server, MySQL, PostgreSQL, pgvector, Power Query</p>
-        <p role="cell" data-l="En apprentissage">Docker, cloud et Big Data</p>
-      </div>
-      <div class="m-ligne" role="row">
-        <h3 role="rowheader">IA et développement</h3>
-        <p role="cell" data-l="Mes points forts" class="vide">Pas encore : je progresse par les projets</p>
-        <p role="cell" data-l="Utilisé en projet">FastAPI, Ollama, RAG, Spring Boot, Flutter, React, PHP, Git</p>
-        <p role="cell" data-l="En apprentissage">Angular</p>
-      </div>
-    </div>
+    <dl class="langues"><div><dt>Arabe</dt><dd>Langue maternelle</dd></div><div><dt>Français</dt><dd>Courant</dd></div><div><dt>Anglais</dt><dd>Courant</dd></div></dl>
   </div>
 </section>
 
@@ -198,7 +164,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
         </ul>
         <h3>Distinctions et certifications</h3>
         <ul class="tl">
-          <li><time>Mai 2026</time><div><strong>Prix du meilleur projet en entrepreneuriat</strong><p>Pour Serviny, à un événement des étudiants de 2<sup>e</sup> année de l'IHEC.</p></div></li>
+          <li><time>Mai 2026</time><div><strong>Prix du meilleur projet entrepreneurial</strong><p>Pour Serviny, à un événement des étudiants de 2<sup>e</sup> année de l'IHEC.</p></div></li>
           <li><time>2025 à 2026</time><div><strong>Membre du Semestre</strong><p>IHEC Finance Academy, avec un certificat de reconnaissance.</p></div></li>
           <li><time>Certifications</time><div><strong>Sponsoring et techniques de négociation, Trading</strong></div></li>
         </ul>

@@ -84,31 +84,6 @@
       liens: [["Code sur GitHub", "https://github.com/Mariembarhoumi20050/minishop"]]
     },
 
-    stata: {
-      titre: "Les déterminants d'un salaire", sousTitre: "Étude économétrique sous Stata",
-      nature: "Travail de cours", annee: "2026", domaine: "Data",
-      resume: "500 salariés, sept variables et une régression linéaire pour comprendre ce qui fait varier le salaire.",
-      techno: ["Stata", "Statistiques descriptives", "Régression linéaire"],
-      contexte: "Un travail d'économétrie sur 500 salariés et sept variables, dont l'âge, l'éducation, l'expérience, le genre, le diplôme et le secteur.",
-      problematique: "Qu'est-ce qui fait vraiment varier le salaire ?",
-      demarche: ["Décrire chaque variable : moyenne, médiane, asymétrie, aplatissement, fréquences par genre et par secteur.", "Repérer les valeurs manquantes dès le chargement : il y en a trois.", "Montrer : histogramme des salaires, boîtes à moustaches par secteur, nuage salaire et éducation.", "Estimer la régression et interpréter ses résultats dans un rapport."],
-      contribution: "J'ai mené l'analyse et rédigé le rapport.",
-      resultats: "Un modèle de régression estimé sur 497 observations, commenté dans un rapport rédigé.",
-      limites: "Les trois observations incomplètes sont exclues de la régression.",
-      captures: [{ src: "img/stata-salaire-education.webp", w: 1400, h: 840, alt: "Nuage de points : salaire selon les années d'études, avec une droite ajustée légèrement croissante", legende: "Le salaire selon les années d'études, graphique produit sous Stata." }]
-    },
-    superstore: {
-      titre: "Superstore", sousTitre: "Tableau de bord de ventes avec Streamlit",
-      nature: "Travail de cours", annee: "Mai 2025", domaine: "Data", equipe: "Équipe de trois",
-      resume: "Nettoyer environ 10 000 transactions avec Pandas et les explorer dans une application interactive.",
-      techno: ["Python", "Pandas", "Streamlit", "Plotly"],
-      contexte: "Le jeu de données Superstore contient environ 10 000 transactions, de 2014 à 2017.",
-      problematique: "Comment suivre l'activité par période, par région et par catégorie ?",
-      demarche: ["Nettoyage avec Pandas : lignes incomplètes retirées, dates converties, marge calculée pour chaque vente.", "Sept indicateurs : ventes totales, croissance, commandes uniques, clients uniques, récurrence, marge et produit vedette.", "Graphiques interactifs avec Plotly et filtres dans un panneau latéral."],
-      contribution: "Projet construit à trois, du nettoyage à l'application.",
-      resultats: "Une application où les indicateurs se mettent à jour selon les filtres.",
-      limites: "Les données sont fictives et anciennes. C'est un exercice, pas un outil de production."
-    },
     cardiaque: {
       titre: "Prédiction du risque cardiaque", sousTitre: "Arbre de décision avec scikit-learn",
       nature: "Projet académique", annee: "2025", domaine: "Data", equipe: "En binôme",
@@ -134,8 +109,9 @@
     },
     serviny: {
       titre: "Serviny", sousTitre: "Services à domicile, avec mode vocal",
-      nature: "Projet d'équipe", annee: "2026", domaine: "Mobile", equipe: "Équipe",
-      resume: "Une application mobile trilingue, prix du meilleur projet en entrepreneuriat à l'IHEC en mai 2026.",
+      nature: "Prix du meilleur projet entrepreneurial, IHEC", annee: "Mai 2026", domaine: "Mobile", equipe: "Projet d'équipe",
+      resume: "Trouver et réserver un service à domicile, à la main ou à la voix, en français, en anglais et en arabe.",
+      visuel: { src: "img/serviny-logo.webp", w: 1000, h: 625, alt: "Logo de Serviny", logo: true },
       techno: ["Flutter", "Dart", "speech_to_text", "flutter_tts", "geolocator"],
       contexte: "Serviny met en relation des particuliers et des prestataires de services à domicile. Le projet a reçu le prix du meilleur projet en entrepreneuriat, à un événement des étudiants de 2<sup>e</sup> année de l'IHEC.",
       problematique: "Comment rendre la réservation d'un service simple, même sans écrire ?",

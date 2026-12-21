@@ -11,12 +11,23 @@
   }
   function meta(p) { return [p.nature, p.annee].filter(Boolean).join(', '); }
 
-  document.getElementById('cartes').innerHTML = projetsDe('featured').map(function (p) {
-    return '<article class="carte reveal carte-' + p.id + '"><a href="projet.html?id=' + p.id + '">' +
-      '<div class="carte-img' + (p.visuel && p.visuel.svg ? ' est-schema' : '') + '">' + visuel(p) + '</div>' +
-      '<div class="carte-txt"><p class="meta">' + meta(p) + '</p><h3>' + p.titre + ' <span>' + p.sousTitre + '</span></h3>' +
-      '<p>' + p.resume + '</p><ul class="labels">' + p.techno.slice(0, 4).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
-      '<span class="lire">Lire l\'étude de cas</span></div></a></article>';
+  function carte(p) {
+    var v = p.visuel || {};
+    return '<article class="carte carte-' + p.id + ' reveal"><a href="projet.html?id=' + p.id + '">' +
+      '<div class="carte-img' + (v.svg ? ' est-schema' : '') + (v.logo ? ' est-logo' : '') + '">' + visuel(p) + '</div>' +
+      '<p class="meta">' + meta(p) + '</p><h4>' + p.titre + ' <span>' + p.sousTitre + '</span></h4>' +
+      '<p class="resume">' + p.resume + '</p><ul class="labels">' + p.techno.slice(0, 4).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      '<span class="lire">Voir le projet</span></a></article>';
+  }
+  var groupes = [];
+  projetsDe('featured').forEach(function (p) {
+    var nom = window.PROJETS_CONFIG[p.id].groupe || 'Projets';
+    var g = groupes.filter(function (x) { return x.nom === nom; })[0];
+    if (!g) { g = { nom: nom, projets: [] }; groupes.push(g); }
+    g.projets.push(p);
+  });
+  document.getElementById('cartes').innerHTML = groupes.map(function (g) {
+    return '<div class="groupe"><h3>' + g.nom + '</h3><div class="grille">' + g.projets.map(carte).join('') + '</div></div>';
   }).join('');
 
   var autres = projetsDe('secondary');
