@@ -4,9 +4,9 @@
 
   // Thème clair / sombre (le thème enregistré est appliqué dans le <head>)
   document.getElementById('theme').addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
+    try { localStorage.setItem('theme-nuit', next); } catch (e) {}
   });
 
   // Copier l'e-mail

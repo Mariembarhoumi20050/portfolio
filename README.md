@@ -30,7 +30,7 @@ js/accueil.js            les cartes et la liste
 js/projet.js             la page d'un projet
 js/simulation.js         la simulation de Dalila et Rafik
 js/main.js               menu, thème, copie de l'e-mail, progression
-fonts/                   Newsreader et DM Sans, licence OFL
+fonts/                   Sora et DM Sans, licence OFL
 ```
 
 HTML, CSS et JavaScript, sans framework ni dépendance.
