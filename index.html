@@ -104,7 +104,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
         <a class="btn" href="#contact">Me contacter</a>
       </div>
       <ul class="stats" aria-label="En chiffres">
-        <li><b>13</b><span>projets racontés ici</span></li>
+        <li><b>14</b><span>projets racontés ici</span></li>
         <li><b>3</b><span>langues parlées</span></li>
         <li><b>1</b><span>prix en entrepreneuriat</span></li>
       </ul>
@@ -219,7 +219,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
   <div class="wrap">
     <div class="sec-head reveal">
       <div><div class="eyebrow">02 — Projets</div><h2 id="t-projets">Ce que j'ai construit</h2></div>
-      <p>Treize projets, entre 2025 et 2026, en équipe ou en solo. Les trois premiers sont ceux dont je parlerais d'abord en entretien. Chaque carte dit l'essentiel ; la méthode se déplie d'un clic.</p>
+      <p>Quatorze projets, entre 2025 et 2026, en équipe ou en solo. Les trois premiers sont ceux dont je parlerais d'abord en entretien. Chaque carte dit l'essentiel ; la méthode se déplie d'un clic.</p>
     </div>
 
     <div class="tools">
@@ -236,7 +236,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
       </label>
     </div>
     <div class="count">
-      <span id="count" role="status" aria-live="polite">13 projets</span>
+      <span id="count" role="status" aria-live="polite">14 projets</span>
       <button type="button" class="text-btn" id="toggle-all" aria-pressed="false">Tout déplier</button>
     </div>
 
@@ -354,6 +354,36 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.set
             <div class="sim-chat" id="sim-chat" aria-live="polite"></div>
           </div>
           <p class="sim-note">Ceci est une simulation : le parcours est celui du vrai code, mais les réponses sont des exemples rédigés pour cette page, sans aucune donnée réelle de l'AFI.</p>
+        </div>
+      </article>
+
+      <!-- Incluvia -->
+      <article class="project reveal" id="p-incluvia" data-cat="web ia">
+        <div class="p-body">
+          <div class="p-meta"><span class="num" aria-hidden="true"></span><span class="pill">Web · Accessibilité</span><span>Déc. 2026</span><span>Challenge EY, en équipe</span></div>
+          <h3>Incluvia — la carte des lieux accessibles en Tunisie</h3>
+          <p class="sum">Un lieu peut être bien noté et cacher un escalier à l'entrée. Incluvia aide les personnes en situation de handicap à savoir, avant de partir, si un café, un musée ou une pharmacie leur convient, avec un score pour chaque besoin : mobilité, vue et audition. Dans l'équipe, je me suis occupée de l'application utilisateur, de la carte et des traductions.</p>
+          <details class="more"><summary>Comment je m'y suis prise</summary>
+          <ul class="points">
+            <li>La carte affiche chaque lieu avec son score et regroupe les marqueurs trop proches. Une vue en liste montre les mêmes lieux.</li>
+            <li>Chaque lieu a sa fiche, où l'on peut laisser un avis avec des étoiles, un commentaire et une photo.</li>
+            <li>J'ai mis l'interface en trois langues : français, anglais et arabe, avec un affichage de droite à gauche.</li>
+            <li>J'ai construit l'écran de l'assistant : on lui parle ou on lui écrit, et sa réponse agit directement sur la carte.</li>
+            <li>L'application s'installe sur le téléphone et prévient quand la connexion est coupée.</li>
+          </ul></details>
+          <div class="p-foot">
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>MapLibre</li><li>Tailwind CSS</li><li>Vite · PWA</li></ul>
+            <a class="link" href="https://incluvia.pages.dev" target="_blank" rel="noopener">Voir le site
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a class="link" href="https://github.com/AzizGh69/incluvia" target="_blank" rel="noopener">Code sur GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+          <p class="note">C'est une version de démonstration : les lieux et les scores affichés sont fictifs.</p>
+        </div>
+        <div class="p-visual">
+          <div class="v-cap">La carte et la liste des lieux</div>
+          <a class="shot-link" href="img/incluvia-carte.jpg" target="_blank" rel="noopener"><img class="shot" src="img/incluvia-carte.jpg" width="1920" height="1140" loading="lazy" alt="Application Incluvia : à gauche, une liste de lieux avec leur niveau d'accessibilité pour la mobilité, la vue et l'audition ; à droite, la carte de la Tunisie avec les lieux regroupés ; en bas, l'assistant"></a>
+          <div class="roles"><span>Mobilité</span><span>Vue</span><span>Audition</span></div>
         </div>
       </article>
 
