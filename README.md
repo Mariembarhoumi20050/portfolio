@@ -6,21 +6,22 @@ Portfolio d'une étudiante en 3e année de Business Intelligence à l'IHEC Carth
 
 ## Aperçu
 
-Une seule page, en français, avec quatre sections : compétences, projets, parcours et contact.
+Une seule page, en français : à propos, compétences, projets, parcours et contact.
 
-- Trois projets phares en tête de liste : l'entrepôt de données Distribexa, un tableau de bord Power BI et le hackathon IA de l'AFI (agents Dalila et Rafik).
+- Projets phares présentés en études de cas (problème, approche, résultat) : l'entrepôt de données Distribexa, un tableau de bord Power BI et le hackathon IA de l'AFI (agents Dalila et Rafik).
 - Recherche et filtres dans les projets, détail de chaque projet repliable.
 - Simulation interactive des deux agents du hackathon.
 - Thème clair ou sombre, menu mobile, navigation complète au clavier.
 
 ## Stack
 
-HTML, CSS et JavaScript, sans framework ni dépendance. Les polices (Fraunces, Inter, JetBrains Mono) viennent de Google Fonts.
+HTML, CSS et JavaScript, sans framework ni dépendance. Les polices (Cormorant Garamond et Manrope, licence OFL) sont hébergées dans `fonts/`.
 
 ```
 index.html        la page
 css/style.css     les styles, thèmes clair et sombre
 js/main.js        les interactions
+fonts/            les polices et leurs licences
 img/              photo de profil et captures d'écran
 og.png            image d'aperçu pour les partages
 cv-mariem-barhoumi.pdf

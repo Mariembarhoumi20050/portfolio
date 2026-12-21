@@ -3,9 +3,7 @@
 
   // Thème clair / sombre (le thème enregistré est appliqué dans le <head>)
   document.getElementById('theme').addEventListener('click', function () {
-    var current = root.getAttribute('data-theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    var next = current === 'dark' ? 'light' : 'dark';
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
@@ -18,6 +16,7 @@
   var q = document.getElementById('q');
   var count = document.getElementById('count');
   var empty = document.getElementById('empty');
+  var moreTitle = document.getElementById('more-title');
   var filter = 'all';
   function plain(t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function apply() {
@@ -33,6 +32,7 @@
     });
     count.textContent = shown + (shown > 1 ? ' projets' : ' projet');
     empty.hidden = shown !== 0;
+    moreTitle.hidden = !document.querySelector('.project.row:not([hidden])');
   }
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -53,14 +53,45 @@
     all.textContent = open ? 'Tout replier' : 'Tout déplier';
   });
 
-  // Un lien vers un projet le rend visible, même s'il était filtré
+  // Un lien vers un projet le rend visible et déplie sa méthode
   function showTarget() {
     var t = location.hash && document.getElementById(location.hash.slice(1));
-    if (t && t.classList.contains('project') && t.hidden) {
-      q.value = ''; buttons[0].click(); t.scrollIntoView();
-    }
+    if (!t || !t.classList.contains('project')) return;
+    if (t.hidden) { q.value = ''; buttons[0].click(); }
+    t.classList.add('in');
+    if (t.classList.contains('row')) t.querySelector('.more').open = true;
+    t.scrollIntoView();
   }
   window.addEventListener('hashchange', showTarget);
+  showTarget();
+
+  // Mes projets, par domaine : un trait par projet, lu directement dans la page
+  var field = document.getElementById('field');
+  var fieldRows = document.getElementById('field-rows');
+  var fieldCap = document.getElementById('field-cap');
+  var capText = fieldCap.textContent;
+  [].forEach.call(buttons, function (b) {
+    var cat = b.getAttribute('data-filter');
+    if (cat === 'all') return;
+    var mine = [].filter.call(projects, function (p) { return p.getAttribute('data-cat').split(' ').indexOf(cat) !== -1; });
+    var row = document.createElement('div'); row.className = 'field-row';
+    var label = document.createElement('span'); label.className = 'field-label'; label.textContent = b.textContent;
+    var marks = document.createElement('div'); marks.className = 'field-marks';
+    mine.forEach(function (p) {
+      var name = p.querySelector('h3').textContent.replace(/\s+/g, ' ').trim();
+      var a = document.createElement('a'); a.href = '#' + p.id; a.setAttribute('aria-label', name);
+      if (p.classList.contains('case')) a.className = 'major';
+      function on() { fieldCap.textContent = name; }
+      function off() { fieldCap.textContent = capText; }
+      a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+      a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
+      marks.appendChild(a);
+    });
+    var total = document.createElement('span'); total.className = 'field-total'; total.textContent = mine.length;
+    row.appendChild(label); row.appendChild(marks); row.appendChild(total);
+    fieldRows.appendChild(row);
+  });
+  field.hidden = false;
 
   // Bonjour en trois langues
   var hello = document.getElementById('hello');
@@ -240,7 +271,7 @@
   document.addEventListener('click', function (e) {
     if (menu.classList.contains('open') && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false, false);
   });
-  window.matchMedia('(min-width: 721px)').addEventListener('change', function (m) { if (m.matches) setMenu(false, false); });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', function (m) { if (m.matches) setMenu(false, false); });
 
   // Photo de profil : les initiales restent tant que l'image n'est pas chargée
   var photo = document.getElementById('avatar-img');
